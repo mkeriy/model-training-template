@@ -1,0 +1,25 @@
+name: default_experiment
+description: Linear model with standard scaler, holdout validation
+
+data:
+  source: data/sample.csv
+  target_column: target
+  feature_columns: all
+  test_size: 0.2
+  random_seed: 42
+  scaler_key: standard
+
+training:
+  model_key: linear
+  trainer_key: standard
+  model_params:
+    alpha: 1.0
+
+validation:
+  validator_key: holdout
+  metrics:
+    - mse
+    - mae
+    - r2
+
+output_dir: outputs

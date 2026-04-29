@@ -1,0 +1,27 @@
+name: crossval_experiment
+description: Linear model with minmax scaler, 5-fold cross-validation
+
+data:
+  source: data/sample.csv
+  target_column: target
+  feature_columns: all
+  test_size: 0.2
+  random_seed: 42
+  scaler_key: minmax
+
+training:
+  model_key: linear
+  trainer_key: standard
+  model_params:
+    alpha: 0.1
+
+validation:
+  validator_key: crossval
+  n_splits: 5
+  metrics:
+    - mse
+    - mae
+    - r2
+    - rmse
+
+output_dir: outputs
